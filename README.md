@@ -8,7 +8,7 @@ from `~/.agents/skills/`.
 ## Contents (23 skills)
 
 **19 from [cursor/plugins](https://github.com/cursor/plugins) → `pstack/skills/`** (by poteto, MIT)
-— installed from commit `51a96e0dd838`:
+— installed from commit `4dd1d05818d1` (updated 2026-11-01; prior syncs: 2026-09-14, 2026-10-01, 2026-10-15):
 
 - Principles (11): `principle-prove-it-works`, `principle-subtract-before-you-add`,
   `principle-outcome-oriented-execution`, `principle-fix-root-causes`,
@@ -21,7 +21,7 @@ from `~/.agents/skills/`.
   `figure-it-out`
 
 **4 from [mattpocock/skills](https://github.com/mattpocock/skills) → `skills/engineering/`** (Matt Pocock, MIT)
-— installed from commit `0ab1b63a410a`:
+— installed from commit `4ae2317ddb22` (updated 2026-11-01; prior syncs: 2026-09-14, 2026-10-01, 2026-10-15):
 
 - `diagnosing-bugs`, `code-review`, `prototype`, `research`
 

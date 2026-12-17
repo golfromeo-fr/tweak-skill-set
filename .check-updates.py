@@ -10,6 +10,7 @@ Usage: python3 ~/.agents/skills/.check-updates.py [-v]
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import urllib.parse
@@ -28,8 +29,12 @@ def repo_cache(url):
     if os.path.isdir(os.path.join(dest, ".git")):
         r = run(["git", "-C", dest, "fetch", "--quiet", "origin"])
         if r.returncode != 0:
-            print(f"  ! fetch failed for {url}: {r.stderr.strip()}")
-    else:
+            # A half-wiped /tmp leaves a .git dir git refuses to use; the
+            # cache is disposable, so rebuild it rather than reporting
+            # every skill as unknown.
+            print(f"  ! fetch failed for {url} ({r.stderr.strip().splitlines()[0] if r.stderr.strip() else 'unknown'}); rebuilding cache")
+            shutil.rmtree(dest, ignore_errors=True)
+    if not os.path.isdir(os.path.join(dest, ".git")):
         os.makedirs(CACHE_DIR, exist_ok=True)
         r = run(["git", "clone", "--quiet", url, dest])
         if r.returncode != 0:
