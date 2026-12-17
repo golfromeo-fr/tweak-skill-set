@@ -1,6 +1,7 @@
 ---
 name: upgrade-dependencies
 description: "Plan, apply, and verify dependency upgrades across a project's manifests and lockfiles, one verifiable unit at a time. Use when the user asks to upgrade, update, or bump dependencies, check outdated packages, or audit dependency versions."
+disable-model-invocation: true
 ---
 
 # Upgrade dependencies
@@ -45,15 +46,15 @@ Tooling hints, not a substitute for the project's manager: Python `pip list --ou
 ## 4. Apply one unit
 
 1. Edit manifest constraints minimally in the project's style; update every duplicate manifest in the unit, preserving line endings so the diff stays reviewable. Refresh stale comments that claim a tested version or rationale, and regenerate generated manifests as part of the unit that changes their inputs.
-2. Regenerate the lockfile with the native package manager (`uv lock`, `pip-compile`, `npm install`, `pnpm install`, `cargo update`, `go mod tidy`, ...). Never hand-edit lockfiles. Review the lockfile diff for unexpected downgrades, removals, or unrelated churn.
+2. Regenerate the lockfile with the native package manager (`uv lock`, `pip-compile`, `npm install`, `pnpm install`, `cargo update`, `go mod tidy`, ...). Never hand-edit lockfiles. Review the lockfile diff for unexpected additions, downgrades, removals, or unrelated churn.
 3. Resolve/install in the project's environment or venv, not globally — in one combined call when manifests carry index flags, so resolution matches the project's real install path (split calls can resolve different wheels). Prefer the project's own dependency-sync tooling when it exists. A dry run is not side-effect-free: backtracking can still download wheels, so check the pip cache after a large backtrack.
 4. Do not silently convert floors to exact pins or vice versa. If you add a pin, tie it to evidence (tested compatibility, security) and follow repo style.
 
 ## 5. Prove the unit
 
-- Run focused checks for the touched component first, then broader tests/typecheck/lint/build for affected surfaces. Then exercise the real artifact: import the package, invoke the CLI/MCP server/tool, start the app, or run the documented workflow. Resolution and import alone do not prove behavior.
+- Run focused checks for the touched component first, then broader tests/typecheck/lint/build for affected surfaces. Then exercise the real artifact: invoke the CLI/MCP server/tool, start the app, or run the documented workflow. Resolution and import alone do not prove behavior.
 - On failure, read the actual error and changelog. Fix broken call sites or API changes as part of the unit when small and required, proving the fix. Do not weaken tests, suppress warnings, or bump another package to mask the failure.
-- If a major upgrade needs a large rewrite, stop, leave the unit reverted/clean, and report the migration scope instead of forcing it through.
+- If the fix itself fails or the upgrade needs a large rewrite, revert the unit to the last verified state and report the blocker and migration scope instead of forcing it through. Never commit an unproven unit.
 - If verification is impossible (missing env, credentials, network, or runnable checks), say exactly what could not be verified; do not call the unit verified.
 - Re-check the diff is limited to this unit and compare the final result against the baseline.
 
