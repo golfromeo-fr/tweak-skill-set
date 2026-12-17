@@ -5,7 +5,7 @@ via **symlinks into this repo** — tweak a skill here and every agent session
 picks it up. ZCode (and Claude Code / Codex, if used later) discover skills
 from `~/.agents/skills/`.
 
-## Contents (23 skills)
+## Contents (24 skills)
 
 **19 from [cursor/plugins](https://github.com/cursor/plugins) → `pstack/skills/`** (by poteto, MIT)
 — installed from commit `4dd1d05818d1` (updated 2026-11-01; prior syncs: 2026-09-14, 2026-10-01, 2026-10-15):
@@ -25,8 +25,14 @@ from `~/.agents/skills/`.
 
 - `diagnosing-bugs`, `code-review`, `prototype`, `research`
 
-Every skill dir carries a `.upstream.json` (repo, path, commit, license) so
-provenance travels with the files.
+**Local (1 skill)** — authored in this repo, no upstream:
+
+- `upgrade-dependencies` — plan, apply, and verify dependency upgrades across
+  manifests and lockfiles.
+
+Every upstream-derived skill dir carries a `.upstream.json` (repo, path,
+commit, license) so provenance travels with the files; local skills have no
+upstream entry and are skipped by the update checker.
 
 ## Curation notes
 
@@ -43,6 +49,9 @@ provenance travels with the files.
   (`to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `ask-matt`,
   `setup-matt-pocock-skills`, `grill-with-docs` — depends on `grilling` in
   another category).
+- **`upgrade-dependencies` is local**: no matching skill exists in pstack,
+  mattpocock, or tstack; it is kept harness-agnostic and commit-only (no PR
+  workflow required).
 
 ## Update checks
 
